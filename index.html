@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Környezeti Kémia Kvíz | Víz, Talaj, Hulladék</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f8fafc;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .term-chip {
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            user-select: none;
+        }
+        .term-chip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .term-chip.selected {
+            ring: 4px;
+            ring-color: #ec4899;
+            transform: scale(1.05);
+            background-color: #fdf2f8;
+            border-color: #ec4899;
+        }
+        .dropzone {
+            min-height: 50px;
+            transition: all 0.2s;
+        }
+        .dropzone.highlight {
+            background-color: #f3e8ff;
+            border-color: #a855f7;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-20">
+
+    <!-- Header -->
+    <header class="max-w-4xl mx-auto pt-12 pb-8 px-4 text-center">
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-4 gradient-text">Környezeti Kémia Kihívás</h1>
+        <p class="text-lg md:text-xl text-slate-600 font-semibold">Tedd próbára a tudásod a természetes vizek, a talaj és a hulladékkezelés témakörében!</p>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 space-y-8">
+
+        <!-- 1. Feleletválasztós -->
+        <section class="bg-white rounded-3xl shadow-lg p-6 md:p-8 border-t-4 border-blue-500">
+            <h2 class="text-2xl font-bold mb-6 text-blue-600 flex items-center">
+                <span class="bg-blue-100 p-2 rounded-xl mr-3">1</span> Feleletválasztós kérdések
+            </h2>
+            <div id="mc-container" class="space-y-6">
+                <!-- JS generálja ide -->
+            </div>
+        </section>
+
+        <!-- 2. Kiegészítendő mondatok -->
+        <section class="bg-white rounded-3xl shadow-lg p-6 md:p-8 border-t-4 border-teal-500">
+            <h2 class="text-2xl font-bold mb-6 text-teal-600 flex items-center">
+                <span class="bg-teal-100 p-2 rounded-xl mr-3">2</span> Egészítsd ki a szöveget!
+            </h2>
+            <p class="text-slate-600 mb-6 font-semibold">Válaszd ki a legördülő menükből a mondatba illő helyes kifejezést!</p>
+            <div class="text-lg leading-relaxed text-slate-700 bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-inner" id="gap-container">
+                A természetes vizek 
+                <select id="gap1" class="gap-select inline-block border-b-2 border-teal-400 bg-teal-50 text-teal-700 font-bold px-2 py-1 mx-1 rounded focus:outline-none focus:ring-2 focus:ring-teal-500 transition"></select> 
+                oxigéntartalma elengedhetetlen a vízi élőlények számára. A túlzott műtrágyázás miatt a felszíni vizekbe jutó 
+                <select id="gap2" class="gap-select inline-block border-b-2 border-teal-400 bg-teal-50 text-teal-700 font-bold px-2 py-1 mx-1 rounded focus:outline-none focus:ring-2 focus:ring-teal-500 transition"></select> 
+                és foszfátionok algásodást, azaz 
+                <select id="gap3" class="gap-select inline-block border-b-2 border-teal-400 bg-teal-50 text-teal-700 font-bold px-2 py-1 mx-1 rounded focus:outline-none focus:ring-2 focus:ring-teal-500 transition"></select> 
+                okoznak. A talaj szerkezetének javításában és a tápanyagok raktározásában hatalmas szerepe van a 
+                <select id="gap4" class="gap-select inline-block border-b-2 border-teal-400 bg-teal-50 text-teal-700 font-bold px-2 py-1 mx-1 rounded focus:outline-none focus:ring-2 focus:ring-teal-500 transition"></select>. 
+                A talajok savanyodását nagyrészt a levegőből hulló 
+                <select id="gap5" class="gap-select inline-block border-b-2 border-teal-400 bg-teal-50 text-teal-700 font-bold px-2 py-1 mx-1 rounded focus:outline-none focus:ring-2 focus:ring-teal-500 transition"></select> 
+                idézik elő, amelyek kén-dioxidból és nitrogén-oxidokból képződnek. A hulladékkezelés hierarchiájában az első és legfontosabb lépés a 
+                <select id="gap6" class="gap-select inline-block border-b-2 border-teal-400 bg-teal-50 text-teal-700 font-bold px-2 py-1 mx-1 rounded focus:outline-none focus:ring-2 focus:ring-teal-500 transition"></select>, 
+                azaz, hogy minél kevesebb szemetet termeljünk. A műanyagok közül a(z) 
+                <select id="gap7" class="gap-select inline-block border-b-2 border-teal-400 bg-teal-50 text-teal-700 font-bold px-2 py-1 mx-1 rounded focus:outline-none focus:ring-2 focus:ring-teal-500 transition"></select> 
+                elégetése során rendkívül mérgező klórgáz és dioxinok szabadulhatnak fel, ezért különösen veszélyes. A hulladéklerakókban a szerves anyagok oxigénmentes bomlása során 
+                <select id="gap8" class="gap-select inline-block border-b-2 border-teal-400 bg-teal-50 text-teal-700 font-bold px-2 py-1 mx-1 rounded focus:outline-none focus:ring-2 focus:ring-teal-500 transition"></select> 
+                gáz keletkezik, amely erős üvegházhatású gáz. Az újrahasznosítás során a szelektíven gyűjtött üveget szín szerint is válogatják; a fehér üveget 
+                <select id="gap9" class="gap-select inline-block border-b-2 border-teal-400 bg-teal-50 text-teal-700 font-bold px-2 py-1 mx-1 rounded focus:outline-none focus:ring-2 focus:ring-teal-500 transition"></select> 
+                üvegtermékek, míg a színeset zöld vagy barna üvegek gyártására használják. A modern hulladékgazdálkodás a 
+                <select id="gap10" class="gap-select inline-block border-b-2 border-teal-400 bg-teal-50 text-teal-700 font-bold px-2 py-1 mx-1 rounded focus:outline-none focus:ring-2 focus:ring-teal-500 transition"></select> 
+                gazdaság modelljére épül, ahol a termékek élettartamát maximalizálják és hulladék helyett erőforrásként tekintenek rájuk.
+            </div>
+        </section>
+
+        <!-- 3. Igaz-Hamis -->
+        <section class="bg-white rounded-3xl shadow-lg p-6 md:p-8 border-t-4 border-purple-500">
+            <h2 class="text-2xl font-bold mb-6 text-purple-600 flex items-center">
+                <span class="bg-purple-100 p-2 rounded-xl mr-3">3</span> Igaz vagy Hamis?
+            </h2>
+            <div id="tf-container" class="space-y-4">
+                <!-- JS generálja ide -->
+            </div>
+        </section>
+
+        <!-- 4. Párosítás (Kattintós) -->
+        <section class="bg-white rounded-3xl shadow-lg p-6 md:p-8 border-t-4 border-pink-500">
+            <h2 class="text-2xl font-bold mb-2 text-pink-600 flex items-center">
+                <span class="bg-pink-100 p-2 rounded-xl mr-3">4</span> Párosítás
+            </h2>
+            <p class="text-slate-600 font-semibold mb-6">
+                <strong>Hogyan működik?</strong> Kattints egy színes fogalomra a fenti dobozban, majd kattints az ahhoz tartozó meghatározás melletti <u>üres, szaggatott vonalú dobozra</u>! Ha rossz helyre tetted, csak kattints rá újra!
+            </p>
+            
+            <!-- Fogalmak (Pool) -->
+            <div class="bg-slate-100 p-4 rounded-2xl mb-6 shadow-inner min-h-[100px]">
+                <h3 class="text-sm uppercase tracking-wider text-slate-500 font-bold mb-3">Kiválasztható fogalmak</h3>
+                <div id="term-pool" class="flex flex-wrap gap-3">
+                    <!-- JS generálja ide -->
+                </div>
+            </div>
+
+            <!-- Meghatározások (Dropzones) -->
+            <div id="match-container" class="space-y-4">
+                <!-- JS generálja ide -->
+            </div>
+        </section>
+
+        <!-- Controls -->
+        <div class="flex justify-center gap-4 mt-8 pb-12">
+            <button id="submit-btn" class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-10 py-4 rounded-full font-extrabold text-xl shadow-xl transform transition hover:scale-105 active:scale-95">
+                Válaszok ellenőrzése
+            </button>
+            <button id="redo-btn" class="hidden bg-slate-200 hover:bg-slate-300 text-slate-700 px-8 py-4 rounded-full font-bold text-lg shadow-md transform transition hover:scale-105 active:scale-95">
+                Újra kitöltöm
+            </button>
+        </div>
+
+        <!-- Result Overlay/Message -->
+        <div id="result-message" class="hidden text-center p-6 rounded-2xl mb-10 text-2xl font-bold shadow-lg animate-bounce">
+            <!-- Text injected by JS -->
+        </div>
+
+    </main>
+
+    <script>
+        // --- 1. ADATOK ---
+
+        const mcData = [
+            { id: 1, q: "Melyek azok az ionok, amelyek elsősorban felelősek a természetes vizek keménységéért?", options: ["Nátrium- és káliumionok", "Kalcium- és magnéziumionok", "Klorid- és szulfátionok"], answer: 1 },
+            { id: 2, q: "Mely elemek vegyületei okozzák leggyakrabban a tavak és folyók eutrofizációját (túlzott algásodását)?", options: ["Szén és oxigén", "Nitrogén és foszfor", "Kén és klór"], answer: 1 },
+            { id: 3, q: "A felszín alatti vizek közül melyek azok, amelyek a mészkőhegységek repedéseiben, barlangjaiban helyezkednek el?", options: ["Talajvizek", "Rétegvizek", "Karsztvizek"], answer: 2 },
+            { id: 4, q: "Melyek azok a vízszennyező anyagok, amelyek a mezőgazdasági tevékenység miatt a talajba és az ivóvízbe juthatnak?", options: ["Nitrátok és növényvédő szerek", "Nehézfémek és olajszármazékok", "Mosószerek és mikroműanyagok"], answer: 0 },
+            { id: 5, q: "Milyen pH-érték jellemzi az erősen savanyú talajokat, amelyek rontják a növények tápanyagfelvételét?", options: ["pH < 5,5", "pH = 7", "pH > 8,5"], answer: 0 },
+            { id: 6, q: "Melyik anyag felelős elsősorban a talaj sötét színéért, morzsalékos szerkezetéért és kiváló tápanyagmegtartó képességéért?", options: ["Agyag", "Mészkő", "Humusz"], answer: 2 },
+            { id: 7, q: "Mit jelent a PET rövidítés az üdítős flakonok újrahasznosítási kódjában?", options: ["Poli(etilén-tereftalát)", "Poli(vinil-klorid)", "Poliuretán"], answer: 0 },
+            { id: 8, q: "A felsorolt hulladéktípusok közül melyik az, amelyet NEM szabad a kék színű, szelektív papírgyűjtő kukába dobni?", options: ["Tiszta újságpapír", "Zsíros, ételmaradékos pizzásdoboz", "Csomagolókarton"], answer: 1 },
+            { id: 9, q: "Mi a legfőbb célja az úgynevezett hulladékhierarchiának?", options: ["A hulladék biztonságos elégetése", "A hulladék keletkezésének megelőzése", "A hulladéklerakók bővítése"], answer: 1 },
+            { id: 10, q: "Melyik eljárás során hasznosítják újra biológiai úton, mikroorganizmusok segítségével a háztartási szerves hulladékot?", options: ["Komposztálás", "Pirolízis", "Szelektív gyűjtés"], answer: 0 }
+        ];
+
+        const gapData = [
+            { id: "gap1", options: ["-", "oldott", "kötött", "cseppfolyós"], answer: "oldott" },
+            { id: "gap2", options: ["-", "klorid", "szulfát", "nitrát"], answer: "nitrát" },
+            { id: "gap3", options: ["-", "desztillációt", "eutrofizációt", "szikesedést"], answer: "eutrofizációt" },
+            { id: "gap4", options: ["-", "homoknak", "humusznak", "lösznek"], answer: "humusznak" },
+            { id: "gap5", options: ["-", "savas esők", "bázikus porok", "UV-sugarak"], answer: "savas esők" },
+            { id: "gap6", options: ["-", "égetés", "lerakás", "megelőzés"], answer: "megelőzés" },
+            { id: "gap7", options: ["-", "PET", "PE", "PVC"], answer: "PVC" },
+            { id: "gap8", options: ["-", "oxigén", "metán", "argon"], answer: "metán" },
+            { id: "gap9", options: ["-", "átlátszó", "fekete", "opálos"], answer: "átlátszó" },
+            { id: "gap10", options: ["-", "lineáris", "körkörös", "fogyasztói"], answer: "körkörös" }
+        ];
+
+        const tfData = [
+            { id: 1, q: "A természetben megtalálható esővíz teljesen tiszta, kémiailag desztillált víznek tekinthető.", answer: false },
+            { id: 2, q: "A jó minőségű talaj levegőtartalma elengedhetetlen a növények gyökereinek légzéséhez és a talajlakó élőlények számára.", answer: true },
+            { id: 3, q: "A 'biológiai úton lebomló' felirattal ellátott műanyagok az óceánok hideg vizében is hetek alatt, nyomtalanul lebomlanak.", answer: false },
+            { id: 4, q: "Az alumínium italosdobozok újrahasznosítása akár 90-95%-kal kevesebb energiát igényel, mint a fém ércekből történő elsődleges előállítása.", answer: true },
+            { id: 5, q: "A műtrágyák túlzott, szakszerűtlen használata kizárólag a talaj felső rétegét érinti, a mélyebben fekvő talajvíz minőségét sosem befolyásolja.", answer: false },
+            { id: 6, q: "A melegítés hatására a kemény vízből kiváló kalcium-karbonátot és magnézium-karbonátot a hétköznapokban vízkőnek nevezzük.", answer: true },
+            { id: 7, q: "A talajok elsavanyodása rendkívül kedvező folyamat, mivel segíti a legtöbb mezőgazdasági haszonnövény gyorsabb fejlődését.", answer: false },
+            { id: 8, q: "Magyarországon a felszín alatti vizek közül termálvíznek azokat nevezzük, amelyek hőmérséklete meghaladja a 30 °C-ot.", answer: true },
+            { id: 9, q: "A lejárt szavatosságú gyógyszerek és a használt elemek veszélyes hulladéknak számítanak, de kis mennyiségben a kommunális kukába dobhatók.", answer: false },
+            { id: 10, q: "A komposztálás folyamata során a szerves hulladékot baktériumok és gombák bontják le, miközben értékes, tápanyagokban gazdag humusz keletkezik.", answer: true }
+        ];
+
+        const matchData = [
+            { id: "m1", term: "PET palack", def: "Általánosan használt, 1-es újrahasznosítási kódú műanyag (pl. ásványvizes flakonok)." },
+            { id: "m2", term: "Akkumulátor", def: "Különleges kezelést igénylő veszélyes hulladék, amely nehézfémeket (pl. ólmot) és savat tartalmaz." },
+            { id: "m3", term: "Humusz", def: "A talaj szervesanyag-tartalmának legértékesebb része, amely a sötét színt és a termékenységet adja." },
+            { id: "m4", term: "Eutrofizáció", def: "A természetes vizek kóros algásodása és elhínárosodása a magas foszfor- és nitrogénkoncentráció miatt." },
+            { id: "m5", term: "Komposzt", def: "Növényi és háztartási szerves hulladékok biológiai lebontásával keletkező, földszerű talajjavító anyag." },
+            { id: "m6", term: "Vízkő", def: "A kemény víz forralásakor vagy párolgásakor a felületeken lerakódó, főleg kalcium-karbonátból álló réteg." },
+            { id: "m7", term: "Termőréteg", def: "A talaj legfelső, tápanyagokban, humuszban és élőlényekben a leggazdagabb szintje." },
+            { id: "m8", term: "Szelektív gyűjtés", def: "A hulladékok anyagfajtánkénti (papír, műanyag, üveg) elkülönített gyűjtése az újrahasznosítás érdekében." },
+            { id: "m9", term: "Talajvíz", def: "Az első vízzáró réteg felett elhelyezkedő felszín alatti víz, amely a felszínről a legkönnyebben szennyeződik." },
+            { id: "m10", term: "PVC", def: "Gyakran az építőiparban (pl. csövek, ablakkeretek) használt, klórtartalmú műanyag, égetése veszélyes." }
+        ];
+
+        // --- 2. GENERÁLÁS ÉS RENDERELÉS ---
+
+        function init() {
+            // Render Multiple Choice
+            const mcContainer = document.getElementById('mc-container');
+            mcData.forEach((q, i) => {
+                let optionsHtml = q.options.map((opt, optIndex) => `
+                    <label class="flex items-center p-3 rounded-lg border border-slate-200 hover:bg-blue-50 cursor-pointer transition">
+                        <input type="radio" name="mc${q.id}" value="${optIndex}" class="w-5 h-5 text-blue-600 focus:ring-blue-500 mr-3">
+                        <span class="text-slate-700 font-medium">${opt}</span>
+                    </label>
+                `).join('');
+                mcContainer.innerHTML += `
+                    <div class="mc-question mb-6" data-id="${q.id}">
+                        <p class="font-bold text-lg text-slate-800 mb-3">${i + 1}. ${q.q}</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            ${optionsHtml}
+                        </div>
+                        <p class="feedback hidden mt-2 font-bold text-sm"></p>
+                    </div>
+                `;
+            });
+
+            // Render Gap Fill Options
+            gapData.forEach(g => {
+                const select = document.getElementById(g.id);
+                g.options.forEach(opt => {
+                    const option = document.createElement('option');
+                    option.value = opt;
+                    option.text = opt;
+                    select.appendChild(option);
+                });
+            });
+
+            // Render True/False
+            const tfContainer = document.getElementById('tf-container');
+            tfData.forEach((q, i) => {
+                tfContainer.innerHTML += `
+                    <div class="tf-question flex flex-col md:flex-row md:items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-200" data-id="${q.id}">
+                        <p class="font-bold text-slate-800 mb-3 md:mb-0 md:mr-6 flex-1">${i + 1}. ${q.q}</p>
+                        <div class="flex gap-4 shrink-0">
+                            <label class="flex items-center cursor-pointer bg-white px-4 py-2 rounded-lg border border-slate-300 hover:bg-purple-50 transition">
+                                <input type="radio" name="tf${q.id}" value="true" class="w-5 h-5 text-purple-600 mr-2">
+                                <span class="font-bold text-green-600">Igaz</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer bg-white px-4 py-2 rounded-lg border border-slate-300 hover:bg-purple-50 transition">
+                                <input type="radio" name="tf${q.id}" value="false" class="w-5 h-5 text-purple-600 mr-2">
+                                <span class="font-bold text-red-600">Hamis</span>
+                            </label>
+                        </div>
+                        <p class="feedback hidden mt-2 md:mt-0 md:ml-4 font-bold text-sm w-full md:w-auto text-center"></p>
+                    </div>
+                `;
+            });
+
+            // Render Match (Click to drop)
+            // Keverjük össze a fogalmakat
+            const shuffledTerms = [...matchData].sort(() => Math.random() - 0.5);
+            const pool = document.getElementById('term-pool');
+            shuffledTerms.forEach(item => {
+                pool.innerHTML += `<div class="term-chip bg-white border-2 border-pink-400 text-pink-700 font-bold px-4 py-2 rounded-full shadow-sm" data-match-id="${item.id}">${item.term}</div>`;
+            });
+
+            const matchContainer = document.getElementById('match-container');
+            matchData.forEach((item, i) => {
+                matchContainer.innerHTML += `
+                    <div class="match-row flex flex-col md:flex-row md:items-center p-4 bg-slate-50 rounded-xl border border-slate-200 gap-4" data-correct="${item.id}">
+                        <div class="flex-1">
+                            <span class="font-bold text-slate-500 mr-2">${i + 1}.</span>
+                            <span class="text-slate-800 font-medium">${item.def}</span>
+                        </div>
+                        <div class="dropzone w-full md:w-48 border-2 border-dashed border-slate-300 rounded-xl flex items-center justify-center p-2 bg-white cursor-pointer hover:bg-slate-100 transition relative">
+                            <span class="text-slate-400 text-sm absolute z-0 pointer-events-none">Ide kattints!</span>
+                        </div>
+                        <p class="feedback hidden md:w-24 text-center font-bold text-sm"></p>
+                    </div>
+                `;
+            });
+
+            setupMatchingLogic();
+        }
+
+        // --- 3. PÁROSÍTÁS LOGIKA (Kattintás alapú mobilbarát) ---
+        let selectedElement = null;
+
+        function setupMatchingLogic() {
+            const pool = document.getElementById('term-pool');
+            const dropzones = document.querySelectorAll('.dropzone');
+
+            // Fogalomra kattintás (bárhol is van)
+            document.body.addEventListener('click', (e) => {
+                if (e.target.classList.contains('term-chip')) {
+                    const chip = e.target;
+                    
+                    // Ha a poolban vagy a dropzone-ban van, kiválasztjuk
+                    if (selectedElement === chip) {
+                        // Deselect
+                        chip.classList.remove('selected');
+                        selectedElement = null;
+                        document.querySelectorAll('.dropzone').forEach(dz => dz.classList.remove('highlight'));
+                    } else {
+                        // Új kiválasztása
+                        if (selectedElement) selectedElement.classList.remove('selected');
+                        selectedElement = chip;
+                        chip.classList.add('selected');
+                        // Highlight üres dropzones
+                        document.querySelectorAll('.dropzone').forEach(dz => {
+                            if(dz.children.length === 1) dz.classList.add('highlight'); // a span benne van alapból
+                        });
+                    }
+                }
+            });
+
+            // Dropzone-ra kattintás
+            dropzones.forEach(zone => {
+                zone.addEventListener('click', (e) => {
+                    // Ha egy zónára kattintunk, amiben VAGY chip
+                    const existingChip = zone.querySelector('.term-chip');
+                    
+                    if (selectedElement) {
+                        // Van kiválasztott elemünk, ide akarjuk tenni
+                        if (existingChip && existingChip !== selectedElement) {
+                            // Cseréljük vagy visszatesszük a régit a poolba
+                            pool.appendChild(existingChip);
+                        }
+                        zone.appendChild(selectedElement);
+                        selectedElement.classList.remove('selected');
+                        selectedElement = null;
+                        document.querySelectorAll('.dropzone').forEach(dz => dz.classList.remove('highlight'));
+                    } else if (existingChip) {
+                        // Nincs kiválasztva semmi, de kattintunk egy zónára amiben van chip -> visszateszi a poolba
+                        pool.appendChild(existingChip);
+                    }
+                });
+            });
+        }
+
+        // --- 4. ELLENŐRZÉS LOGIKA ---
+        
+        document.getElementById('submit-btn').addEventListener('click', checkAnswers);
+        document.getElementById('redo-btn').addEventListener('click', resetQuiz);
+
+        function checkAnswers() {
+            let score = 0;
+            let total = 40; // 10 MC + 10 Gap + 10 TF + 10 Match
+
+            // 1. MC
+            mcData.forEach(q => {
+                const selected = document.querySelector(`input[name="mc${q.id}"]:checked`);
+                const questionDiv = document.querySelector(`.mc-question[data-id="${q.id}"]`);
+                const feedback = questionDiv.querySelector('.feedback');
+                feedback.classList.remove('hidden');
+
+                if (selected && parseInt(selected.value) === q.answer) {
+                    score++;
+                    feedback.textContent = "Helyes!";
+                    feedback.className = "feedback mt-2 font-bold text-sm text-green-600 block";
+                    questionDiv.classList.add('bg-green-50');
+                } else {
+                    feedback.textContent = `Helytelen! A helyes válasz: ${q.options[q.answer]}`;
+                    feedback.className = "feedback mt-2 font-bold text-sm text-red-500 block";
+                    questionDiv.classList.add('bg-red-50');
+                }
+            });
+
+            // 2. Gap
+            gapData.forEach(g => {
+                const select = document.getElementById(g.id);
+                if (select.value === g.answer) {
+                    score++;
+                    select.classList.remove('border-teal-400', 'text-teal-700', 'bg-teal-50', 'border-red-500', 'text-red-700');
+                    select.classList.add('border-green-500', 'text-green-700', 'bg-green-100');
+                } else {
+                    select.classList.remove('border-teal-400', 'text-teal-700', 'bg-teal-50', 'border-green-500', 'text-green-700');
+                    select.classList.add('border-red-500', 'text-red-700', 'bg-red-100');
+                    // Opcionálisan mutathatjuk a helyeset title attribútumban
+                    select.title = `Helyes válasz: ${g.answer}`;
+                }
+            });
+
+            // 3. TF
+            tfData.forEach(q => {
+                const selected = document.querySelector(`input[name="tf${q.id}"]:checked`);
+                const row = document.querySelector(`.tf-question[data-id="${q.id}"]`);
+                const feedback = row.querySelector('.feedback');
+                feedback.classList.remove('hidden');
+
+                if (selected && (selected.value === 'true') === q.answer) {
+                    score++;
+                    feedback.textContent = "Helyes!";
+                    feedback.className = "feedback font-bold text-sm text-green-600 md:ml-4 block";
+                    row.classList.add('border-green-400', 'bg-green-50');
+                } else {
+                    feedback.textContent = `Helytelen! (Helyes: ${q.answer ? 'Igaz' : 'Hamis'})`;
+                    feedback.className = "feedback font-bold text-sm text-red-500 md:ml-4 block";
+                    row.classList.add('border-red-400', 'bg-red-50');
+                }
+            });
+
+            // 4. Match
+            document.querySelectorAll('.match-row').forEach(row => {
+                const correctId = row.getAttribute('data-correct');
+                const dropzone = row.querySelector('.dropzone');
+                const chip = dropzone.querySelector('.term-chip');
+                const feedback = row.querySelector('.feedback');
+                feedback.classList.remove('hidden');
+
+                if (chip && chip.getAttribute('data-match-id') === correctId) {
+                    score++;
+                    dropzone.classList.add('border-green-500', 'bg-green-50');
+                    dropzone.classList.remove('border-slate-300', 'border-red-500');
+                    chip.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+                    feedback.textContent = "Helyes!";
+                    feedback.className = "feedback font-bold text-sm text-green-600 block text-center";
+                } else {
+                    dropzone.classList.add('border-red-500', 'bg-red-50');
+                    dropzone.classList.remove('border-slate-300', 'border-green-500');
+                    if(chip) chip.classList.add('bg-red-100', 'border-red-500', 'text-red-800');
+                    
+                    // Keresd meg a helyes fogalom nevét a megjelenítéshez
+                    const correctTermObj = matchData.find(item => item.id === correctId);
+                    feedback.textContent = `Hiányzik! (Helyes: ${correctTermObj.term})`;
+                    feedback.className = "feedback font-bold text-xs text-red-500 block text-center";
+                }
+            });
+
+            // Gombok és eredmény kezelése
+            document.getElementById('submit-btn').classList.add('hidden');
+            document.getElementById('redo-btn').classList.remove('hidden');
+            
+            const resultMsg = document.getElementById('result-message');
+            resultMsg.classList.remove('hidden');
+            
+            let percentage = (score / total) * 100;
+            let msgText = "";
+            let msgClass = "";
+
+            if (percentage >= 90) {
+                msgText = `Zseniális! 🎉 Eredményed: ${score} / ${total} (${percentage.toFixed(0)}%)`;
+                msgClass = "bg-green-100 text-green-800 border-2 border-green-500";
+            } else if (percentage >= 60) {
+                msgText = `Szép munka! 👍 Eredményed: ${score} / ${total} (${percentage.toFixed(0)}%)`;
+                msgClass = "bg-blue-100 text-blue-800 border-2 border-blue-500";
+            } else {
+                msgText = `Van még mit tanulni! 📚 Eredményed: ${score} / ${total} (${percentage.toFixed(0)}%)`;
+                msgClass = "bg-orange-100 text-orange-800 border-2 border-orange-500";
+            }
+            
+            resultMsg.textContent = msgText;
+            resultMsg.className = `p-6 rounded-2xl mb-10 text-2xl font-extrabold shadow-lg animate-bounce ${msgClass}`;
+            
+            // Görgetés az eredményhez
+            resultMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetQuiz() {
+            // Reset MC
+            document.querySelectorAll('input[type="radio"]').forEach(radio => radio.checked = false);
+            document.querySelectorAll('.mc-question').forEach(div => {
+                div.classList.remove('bg-green-50', 'bg-red-50');
+                div.querySelector('.feedback').classList.add('hidden');
+            });
+
+            // Reset Gap
+            document.querySelectorAll('.gap-select').forEach(select => {
+                select.value = "-";
+                select.classList.remove('border-green-500', 'text-green-700', 'bg-green-100', 'border-red-500', 'text-red-700', 'bg-red-100');
+                select.classList.add('border-teal-400', 'text-teal-700', 'bg-teal-50');
+                select.title = "";
+            });
+
+            // Reset TF
+            document.querySelectorAll('.tf-question').forEach(row => {
+                row.classList.remove('border-green-400', 'bg-green-50', 'border-red-400', 'bg-red-50');
+                row.querySelector('.feedback').classList.add('hidden');
+            });
+
+            // Reset Match
+            const pool = document.getElementById('term-pool');
+            document.querySelectorAll('.match-row').forEach(row => {
+                const dropzone = row.querySelector('.dropzone');
+                dropzone.classList.remove('border-green-500', 'bg-green-50', 'border-red-500', 'bg-red-50');
+                dropzone.classList.add('border-slate-300');
+                row.querySelector('.feedback').classList.add('hidden');
+                
+                const chip = dropzone.querySelector('.term-chip');
+                if (chip) {
+                    chip.classList.remove('bg-green-100', 'border-green-500', 'text-green-800', 'bg-red-100', 'border-red-500', 'text-red-800', 'selected');
+                    chip.classList.add('bg-white', 'border-pink-400', 'text-pink-700');
+                    pool.appendChild(chip);
+                }
+            });
+
+            // Gombok
+            document.getElementById('submit-btn').classList.remove('hidden');
+            document.getElementById('redo-btn').classList.add('hidden');
+            document.getElementById('result-message').classList.add('hidden');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Indítás
+        window.onload = init;
+
+    </script>
+</body>
+</html>
